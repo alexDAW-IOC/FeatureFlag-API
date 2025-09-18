@@ -1,10 +1,17 @@
+<<<<<<< HEAD
 server:
   port: 8080
 spring:
+=======
+spring:
+  devtools:
+    add-properties: false
+>>>>>>> 97f22a70ceacfbefb569657a6aa3d1cb5c1928a7
   config:
     activate:
       on-profile: prod
   datasource:
+<<<<<<< HEAD
     url: ${DB_URL_PROD}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
@@ -16,3 +23,27 @@ spring:
         format_sql: true
 
 
+=======
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL_PROD}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  sql:
+    init:
+      mode: never
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+      continue-on-error: false
+
+
+logging:
+  level:
+    web: ERROR
+    root: ERROR
+    org.springframework.web: ERROR
+    com.equipo01.featureflag: ERROR
+>>>>>>> 97f22a70ceacfbefb569657a6aa3d1cb5c1928a7

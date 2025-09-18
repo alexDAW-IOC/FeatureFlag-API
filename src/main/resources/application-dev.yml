@@ -5,15 +5,41 @@ spring:
     activate:
       on-profile: dev
   datasource:
+<<<<<<< HEAD
     url: ${DB_URL_DEV}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
 
   jpa:
     generate-ddl: true
+=======
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL_DEV}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: none
+>>>>>>> 97f22a70ceacfbefb569657a6aa3d1cb5c1928a7
     show-sql: true
     properties:
       hibernate:
         format_sql: true
+<<<<<<< HEAD
 
 
+=======
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+      continue-on-error: false
+
+logging:
+  level:
+    web: DEBUG
+    root: INFO
+    org.springframework.web: DEBUG
+    com.equipo01.featureflag: DEBUG
+>>>>>>> 97f22a70ceacfbefb569657a6aa3d1cb5c1928a7
